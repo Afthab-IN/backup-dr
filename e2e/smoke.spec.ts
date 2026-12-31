@@ -31,6 +31,10 @@ test('the front door leads with what Cedarline can prove and explains itself onc
   await page.goto('/');
   await expect(lead(page)).toHaveText('3 of 11 critical systems have a restore Cedarline can prove.');
   await expect(page.locator('.readiness-figure')).toContainText('69');
+  // The key counts every system, so it must not read as a breakdown of the 11 critical ones.
+  const key = page.getByRole('list', { name: 'All 21 systems, not just the critical ones' });
+  await expect(key).toContainText('11Proven');
+  await expect(key).toContainText('4Unproven');
   await expect(page.getByRole('group', { name: /Survey map/ })).toBeVisible();
   await expect(page.getByRole('note')).toContainText('Cedarline Health is fictional');
 

@@ -63,7 +63,10 @@ export function Survey() {
             </div>
           </div>
 
-          <ul className="legend" aria-label="Map key">
+          <p className="legend-lead" id="legend-lead">
+            All {systems.length} systems, not just the critical ones
+          </p>
+          <ul className="legend" aria-labelledby="legend-lead">
             {ORDER.map((st) => (
               <li key={st}>
                 <StatusMark status={st} label={false} />
