@@ -1,0 +1,5 @@
+allowBuilds:
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@fontsource-variable/archivo@6.0.2'
+  - '@fontsource-variable/source-serif-4@6.0.3'
